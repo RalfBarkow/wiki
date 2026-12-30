@@ -22,7 +22,7 @@ let
 in
 pkgs.buildNpmPackage {
   pname = "wiki";
-  version = "0.41.1";
+  version = "0.41.2";
   inherit src;
   nodejs = pkgs.nodejs_22;
   npmDeps = pkgs.importNpmLock { npmRoot = src; };
@@ -44,9 +44,9 @@ pkgs.buildNpmPackage {
     const assert = require('node:assert/strict')
     const root = process.argv[2]
     for (const [file, expected] of [
-      ['package.json', '0.41.1'],
+      ['package.json', '0.41.2'],
       ['node_modules/wiki-client/package.json', '0.33.1'],
-      ['node_modules/wiki-server/package.json', '0.28.2'],
+      ['node_modules/wiki-server/package.json', '0.28.3'],
     ]) {
       assert.equal(JSON.parse(readFileSync(join(root, file), 'utf8')).version, expected)
     }
